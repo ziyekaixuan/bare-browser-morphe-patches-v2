@@ -1,10 +1,12 @@
 [versions]
 morphe-patcher = "2.9.0"
 morphe-patches-library = "2.4.1"
+smali = "c3e34ef"
 gson = "2.11.0"
 
 [libraries]
 morphe-patcher = { module = "io.github.morpheapp:morphe-patcher", version.ref = "morphe-patcher" }
 morphe-patches-library = { module = "io.github.morpheapp:morphe-patches-library", version.ref = "morphe-patches-library" }
 morphe-extensions-library = { module = "io.github.morpheapp:morphe-extensions-library", version.ref = "morphe-patches-library" }
+smali = { module = "com.github.MorpheApp.smali:smali-dexlib2", version.ref = "smali" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
