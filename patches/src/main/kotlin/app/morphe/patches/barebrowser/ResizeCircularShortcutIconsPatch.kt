@@ -42,7 +42,7 @@ val resizeCircularShortcutIconsPatch = resourcePatch(
     description = "Scales NTP shortcut icons (default 80%) and converts their background drawables to clean adaptive circles (oval).",
     default = true,
 ) {
-    compatibleWith(Constants.BARE_BROWSER_PACKAGE)
+    compatibleWith(Constants.COMPATIBILITY_BARE_BROWSER)
 
     val iconScale by stringOption(
         key = "iconScale",

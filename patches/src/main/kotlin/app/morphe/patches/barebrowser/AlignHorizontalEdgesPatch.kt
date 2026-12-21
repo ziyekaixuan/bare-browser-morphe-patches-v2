@@ -41,7 +41,7 @@ val alignHorizontalEdgesPatch = resourcePatch(
     description = "Aligns left and right edges of the NTP shortcuts container and bottom toolbar with the top address bar pill.",
     default = true,
 ) {
-    compatibleWith(Constants.BARE_BROWSER_PACKAGE)
+    compatibleWith(Constants.COMPATIBILITY_BARE_BROWSER)
 
     val edgeMarginDp by stringOption(
         key = "edgeMarginDp",

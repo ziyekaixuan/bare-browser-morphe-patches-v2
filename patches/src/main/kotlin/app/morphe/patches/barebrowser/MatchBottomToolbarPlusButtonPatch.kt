@@ -40,7 +40,7 @@ val matchBottomToolbarPlusButtonPatch = resourcePatch(
     description = "Removes the white rounded-square background behind the center + (new tab) button in the bottom toolbar and matches sibling button styling.",
     default = true,
 ) {
-    compatibleWith(Constants.BARE_BROWSER_PACKAGE)
+    compatibleWith(Constants.COMPATIBILITY_BARE_BROWSER)
 
     execute {
         val resDir = get("res")

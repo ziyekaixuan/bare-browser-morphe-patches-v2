@@ -39,7 +39,7 @@ val roundedProgressBarPatch = resourcePatch(
     description = "Removes the tapered left tip on the loading progress bar below the address bar and styles it as a 3dp rounded capsule with 12dp horizontal inset.",
     default = true,
 ) {
-    compatibleWith(Constants.BARE_BROWSER_PACKAGE)
+    compatibleWith(Constants.COMPATIBILITY_BARE_BROWSER)
 
     execute {
         val resDir = get("res")

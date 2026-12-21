@@ -51,7 +51,7 @@ val hideAddressBarSearchHintPatch = resourcePatch(
     description = "Hides the search placeholder text inside the top address bar on NTP while keeping the search engine and right-side icons.",
     default = true,
 ) {
-    compatibleWith(Constants.BARE_BROWSER_PACKAGE)
+    compatibleWith(Constants.COMPATIBILITY_BARE_BROWSER)
 
     execute {
         val resDir = get("res")
