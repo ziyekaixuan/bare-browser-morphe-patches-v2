@@ -1,0 +1,74 @@
+name: Build Bare Browser Morphe Patches
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Preflight check
+        shell: bash
+        run: |
+          echo "=== Repository file tree ==="
+          find . -maxdepth 6 -not -path './.git*' | sort
+          echo ""
+          echo "=== Checking gradle/libs.versions.toml ==="
+          if [ ! -f gradle/libs.versions.toml ]; then
+            echo "ERROR: gradle/libs.versions.toml is missing!"
+            exit 1
+          fi
+          cat gradle/libs.versions.toml
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle 8.12
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.12"
+
+      - name: Build Android patch bundle (.mpp)
+        run: gradle :patches:buildAndroid --no-daemon --stacktrace
+
+      - name: Locate built .mpp artifact
+        id: mpp
+        shell: bash
+        run: |
+          ls -lh patches/build/libs/
+          MPP_FILE=$(ls patches/build/libs/patches-*.mpp | head -n 1)
+          echo "mpp_file=$MPP_FILE" >> "$GITHUB_OUTPUT"
+          echo "Built: $MPP_FILE"
+
+      - name: Upload .mpp artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bare-browser-morphe-patches
+          path: patches/build/libs/patches-*.mpp
+          if-no-files-found: error
+
+      - name: Publish GitHub Release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Bare Browser Morphe Patches (latest)
+          body: |
+            Automated build of Bare Browser (`org.barebrowser`) Morphe patches bundle.
+            Includes all 5 UI refinement patches for Bare Browser v2.2.0 (Chromium 159.0.8154.112).
+          files: patches/build/libs/patches-*.mpp
+          prerelease: false
+          make_latest: "true"
