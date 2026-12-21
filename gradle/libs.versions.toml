@@ -1,7 +1,7 @@
 [versions]
 morphe-patcher = "2.9.0"
 morphe-patches-library = "2.4.1"
-smali = "c3e34ef"
+smali = "b6365a84f4"
 gson = "2.11.0"
 
 [libraries]
